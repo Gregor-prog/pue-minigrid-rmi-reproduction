@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Reproducing HOMER-based productive-use results for Nigerian minigrids from published inputs"
+authors:
+  - family-names: Abiodun
+    given-names: Olajide Emmanuel
+    affiliation: "Department of Electrical and Electronics Engineering, University of Ibadan"
+    orcid: "https://orcid.org/0009-0005-6013-2886"
+license: MIT
+repository-code: "https://github.com/Gregor-prog/pue-minigrid-rmi-reproduction"
+date-released: 2026-10-10
+version: 1.0.0

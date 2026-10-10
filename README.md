@@ -1,0 +1,76 @@
+# Reproducing HOMER-based productive-use results for Nigerian minigrids from published inputs
+
+Code and extracted data for the paper:
+
+> O. E. Abiodun, *Reproducing HOMER-Based Productive-Use Results for Nigerian Minigrids from Published Inputs: An Open Surplus-Absorption Model, a Consistency Check, and Application to Cassava Processing* (manuscript in preparation, 2026).
+
+The model predicts how adding a productive-use (PUE) load — a mill, a cold room, a cassava grater — changes the levelized cost of electricity (LCOE) of a solar–battery–diesel minigrid. It uses **only inputs published in RMI's report *Harvesting Sunshine* (2024)**:
+
+- hourly load profiles extracted directly from the report's vector charts (`sources/digitize_rmi.py`);
+- costs, financing and HOMER settings from its Appendix A;
+- an LCOE accounting reconstructed from its Appendix B sensitivity table (reproduces all five published values to within US$0.004/kWh).
+
+An hourly load-following dispatch (with HOMER's default operating reserve) absorbs PUE load into otherwise-curtailed PV, and a least-cost augmentation restores 0% capacity shortage. Nothing is fitted to the results used for testing.
+
+## Main results
+
+| Test (no fitting) | RMI (HOMER) | This model |
+|---|---|---|
+| Five single-PUE cases (wet grinder, e-two-wheeler, hammer mill, rice mill, oil palm) | — | MAE 0.74 pp (linear benchmark 1.15 pp) |
+| LCOE, 200-connection system | US$0.91/kWh | US$0.904/kWh |
+| LCOE, 1,000-connection system | US$0.45/kWh | US$0.447/kWh |
+| Chito multi-PUE case (29 machines) | −20.5% | −20.2% (linear benchmark −29%) |
+| Walk-in cold room | −25% | −18% (≤ −20% attainable even at zero added cost) |
+
+Conclusions hold across 24 one-at-a-time variations of the assumptions RMI does not publish (`model/sensitivity.py`).
+
+## Repository layout
+
+```
+sources/
+  digitize_rmi.py         extracts hourly profiles from the RMI report's vector charts
+  rmi_profiles_raw.json   the extracted profiles (output of digitize_rmi.py)
+model/
+  pue_model.py            core dispatch (vectorised), PVGIS download, original placeholder model
+  pue_model_rmi.py        main model on RMI inputs; --cassava runs the cassava scenarios
+  validate_extended.py    200/1,000-connection systems and the Chito multi-PUE case
+  sensitivity.py          24-variant sensitivity analysis
+  figures.py              all paper figures and the graphical abstract
+  data/                   cached PVGIS hourly PV output (Ibadan, Abuja, Chito; 2019)
+  results/                JSON outputs used in the paper (*_noreserve = without operating reserve)
+figures/                  paper figures (PNG 300 dpi + PDF)
+```
+
+## Reproducing the results
+
+Requires Python 3.10+.
+
+```bash
+pip install -r requirements.txt
+cd model
+python pue_model_rmi.py            # Tables 1–4      -> results/results_rmi_inputs.json
+python pue_model_rmi.py --cassava  # Table 7         -> results/cassava_rmi_inputs.json
+python validate_extended.py        # Tables 5–6      -> results/validation_extended.json
+python sensitivity.py              # Fig. 7 (~10 min) -> results/sensitivity.json
+python figures.py                  # all figures     -> ../figures/
+```
+
+PVGIS data are cached in `model/data/`; delete them to re-download from the EU JRC PVGIS API.
+
+To re-extract the load profiles, download the RMI report from <https://rmi.org/insight/harvesting-sunshine>, save it as `sources/RMI_Harvesting_Sunshine_2024.pdf`, then run `python digitize_rmi.py` inside `sources/`. The report itself is not redistributed here.
+
+## Assumptions not published by RMI
+
+Battery calendar life (15 yr), genset life (15,000 h), inverter life (10 yr), HOMER default fuel curve (0.08145 L/h/kW + 0.246 L/kWh), 0.5C battery power, 10% minimum state of charge, 25% genset minimum load, HOMER default operating reserve (10% of load + 25% of PV), PVGIS SARAH-2 2019 irradiance (RMI used NREL NSRDB), O&M unchanged when PUE is added. All are varied in `sensitivity.py`.
+
+## Data sources
+
+- H. A. Daggash et al., *Harvesting Sunshine: How Productive Uses of Minigrid Electricity Make Farmers Richer and Energy Cheaper*, RMI, 2024.
+- S. Santana et al. (Deloitte / RMI), *Agricultural Productive Use Stimulation in Nigeria: Value Chain & Mini-Grid Feasibility Study*, USAID NPSP, 2020 (cassava grater data).
+- EU JRC, PVGIS (SARAH-2), <https://re.jrc.ec.europa.eu/pvg_tools/>.
+
+Extracted profiles are numerical readings of charts published by RMI and are provided for reproducibility; please cite the original report when using them.
+
+## Licence
+
+Code: MIT (see `LICENSE`). If you use this work, please cite the paper (see `CITATION.cff`).

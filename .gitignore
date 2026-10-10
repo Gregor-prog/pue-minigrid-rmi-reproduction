@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+sources/*.pdf
+sources/*.txt
+.DS_Store
