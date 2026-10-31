@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "Estimating the cost impact of productive-use loads on Nigerian minigrids: an open, validated model"
+title: "How much do productive-use loads lower minigrid costs? A simple rule and an open verification for Nigeria"
 authors:
   - family-names: Abiodun
     given-names: Olajide Emmanuel

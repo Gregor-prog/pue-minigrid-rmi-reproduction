@@ -1,8 +1,8 @@
-# Estimating the cost impact of productive-use loads on Nigerian minigrids: an open, validated model
+# How much do productive-use loads lower minigrid costs? A simple rule and an open verification for Nigeria
 
 Code and extracted data for the paper:
 
-> O. E. Abiodun, *Estimating the Cost Impact of Productive-Use Loads on Nigerian Minigrids: An Open, Validated Model* (manuscript in preparation, 2026).
+> O. E. Abiodun, *How Much Do Productive-Use Loads Lower Minigrid Costs? A Simple Rule and an Open Verification for Nigeria* (manuscript in preparation, 2026).
 
 The model predicts how adding a productive-use (PUE) load — a mill, a cold room, a cassava grater — changes the levelized cost of electricity (LCOE) of a solar–battery–diesel minigrid. It uses **only inputs published in RMI's report *Harvesting Sunshine* (2024)**:
 
@@ -10,19 +10,19 @@ The model predicts how adding a productive-use (PUE) load — a mill, a cold roo
 - costs, financing and HOMER settings from its Appendix A;
 - an LCOE accounting reconstructed from its Appendix B sensitivity table (reproduces all five published values to within US$0.004/kWh).
 
-An hourly load-following dispatch (with HOMER's default operating reserve) absorbs PUE load into otherwise-curtailed PV, and a least-cost augmentation restores 0% capacity shortage. Nothing is fitted to the results used for testing.
+An hourly load-following dispatch (with HOMER's default operating reserve) absorbs PUE load into otherwise-curtailed PV, and a least-cost augmentation restores 0% capacity shortage. No dispatch or cost parameter is tuned to the results used for testing; the paper's Section 3.5 lists the choices informed by them. Results are compared with HOMER outputs, not with measured costs.
 
 ## Main results
 
-| Test (no fitting) | RMI (HOMER) | This model |
-|---|---|---|
-| Five single-PUE cases (wet grinder, e-two-wheeler, hammer mill, rice mill, oil palm) | — | mean absolute difference 0.74 pp |
-| LCOE, 200-connection system | US$0.91/kWh | US$0.904/kWh |
-| LCOE, 1,000-connection system | US$0.45/kWh | US$0.447/kWh |
-| Chito multi-PUE case (29 machines) | −20.5% | −20.2% |
-| Walk-in cold room | −25% | −18% (at most −20% attainable even at zero added cost; difference about US$0.03/kWh) |
+| Test | RMI (HOMER) | This model | Energy-share rule (Eq. 4) |
+|---|---|---|---|
+| Five single-PUE cases (wet grinder, e-two-wheeler, hammer mill, rice mill, oil palm) | — | mean absolute difference 0.74 pp | 0.86 pp |
+| LCOE, 200-connection system | US$0.91/kWh | US$0.904/kWh | — |
+| LCOE, 1,000-connection system | US$0.45/kWh | US$0.447/kWh | — |
+| Chito multi-PUE case (29 machines) | −20.5% | −20.2% | −23.4% |
+| Walk-in cold room | −25% | −18% | −20.1% (limit at zero added cost) |
 
-Conclusions hold across 24 one-at-a-time variations of the assumptions RMI does not publish (`model/sensitivity.py`).
+Conclusions hold across 24 one-at-a-time variations (`model/sensitivity.py`) and 40 joint samples (`model/uncertainty.py`) of the assumptions RMI does not publish. The energy-share rule stays within 1 pp of the hourly model for midday loads up to about 30% of community energy, and about 5% for evening loads, on the reference system.
 
 ## Repository layout
 
@@ -34,7 +34,9 @@ model/
   pue_model.py            core dispatch (vectorised), PVGIS download, original placeholder model
   pue_model_rmi.py        main model on RMI inputs; --cassava runs the cassava scenarios
   validate_extended.py    200/1,000-connection systems and the Chito multi-PUE case
+  benchmarks.py           benchmarks, energy-share breakdown, cold-room tests, seasonal cassava
   sensitivity.py          24-variant sensitivity analysis
+  uncertainty.py          40-sample joint uncertainty analysis
   figures.py              all paper figures and the graphical abstract
   data/                   cached PVGIS hourly PV output (Ibadan, Abuja, Chito; 2019)
   results/                JSON outputs used in the paper (*_noreserve = without operating reserve)
@@ -51,7 +53,9 @@ cd model
 python pue_model_rmi.py            # Tables 1–4      -> results/results_rmi_inputs.json
 python pue_model_rmi.py --cassava  # Table 7         -> results/cassava_rmi_inputs.json
 python validate_extended.py        # Tables 5–6      -> results/validation_extended.json
+python benchmarks.py               # Tables 2, 8, Fig. 8 (~5 min) -> results/benchmarks.json
 python sensitivity.py              # Fig. 7 (~10 min) -> results/sensitivity.json
+python uncertainty.py              # joint test (~25 min) -> results/uncertainty.json
 python figures.py                  # all figures     -> ../figures/
 ```
 
@@ -73,4 +77,4 @@ Extracted profiles are numerical readings of charts published by RMI and are pro
 
 ## Licence
 
-Code: MIT (see `LICENSE`). If you use this work, please cite the paper (see `CITATION.cff`).
+Code: MIT (see `LICENSE`). Profiles extracted from RMI's report (`sources/rmi_profiles_raw.json`): CC BY-SA 4.0, as for the report itself. If you use this work, please cite the paper (see `CITATION.cff`).

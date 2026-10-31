@@ -281,7 +281,7 @@ def graphical_abstract(main, ext):
         ax.text(x + w / 2, 33.5, title, ha="center", va="top", fontsize=9.5, weight="bold", color=INK)
         ax.text(x + w / 2, 27, lines, ha="center", va="top", fontsize=7.6, color=INK2, linespacing=1.5)
     card(1.5, 24, "Published inputs only", "RMI (2024) report\ncharts → hourly loads\nappendix → costs\nsensitivities → LCOE method", ORANGE)
-    card(28.5, 24, "Open hourly model", "dispatch + reserve\nabsorbs curtailed PV\nleast-cost augmentation\nno fitting to test cases", BLUE)
+    card(28.5, 24, "Open hourly model", "dispatch + reserve\nabsorbs curtailed PV\nleast-cost augmentation\nno tuning to test cases", BLUE)
     for x in (26.2, 53.2):
         ax.annotate("", xy=(x + 2, 20), xytext=(x, 20), arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.4))
     sub = fig.add_axes([0.615, 0.2, 0.165, 0.56])
@@ -298,13 +298,33 @@ def graphical_abstract(main, ext):
     sub.set_xlabel("RMI ΔLCOE (%)", fontsize=6.5)
     sub.set_ylabel("Model ΔLCOE (%)", fontsize=6.5)
     sub.tick_params(labelsize=6)
-    sub.set_title("Model vs RMI: 8 of 9 match", fontsize=7, loc="left")
+    sub.set_title("Model vs RMI", fontsize=7, loc="left")
     sub.annotate("RMI cold room", (y[-1], m[-1]), xytext=(-6, 7), textcoords="offset points", fontsize=6, color=INK2)
-    card(79, 19.5, "Findings", "5 of 6 within\nRMI rounding\nChito: −20.2%\n(RMI −20.5%)\nCold room −25%:\njust outside range\nCassava: −4 to −7%", AQUA)
+    card(79, 19.5, "Findings", "Energy share explains\n5 of 6 results\nHourly model needed\nfor evening loads, Chito\nCold room −25%:\nunexplained\nCassava: −4 to −7%", AQUA)
     fig.savefig(OUT / "graphical_abstract.png", dpi=200)
     fig.savefig(OUT / "graphical_abstract.pdf")
     plt.close(fig)
     print("saved graphical_abstract")
+
+
+def fig_energy_share():
+    bm = json.load(open(R / "benchmarks.json"))
+    series = [("midday_10_15", "Midday 10–15", BLUE, "o"), ("flat_24h", "All day", AQUA, "s"),
+              ("afternoon_15_19", "Late afternoon 15–19", YELLOW, "^"), ("evening_18_22", "Evening 18–22", ORANGE, "D")]
+    fig, ax = plt.subplots(figsize=(120 * MM, 72 * MM))
+    for key, label, colour, marker in series:
+        rows = [r for r in bm["sweep"] if r["window"] == key]
+        x, y = [100 * r["ratio"] for r in rows], [r["gap"] for r in rows]
+        ax.plot(x, y, color=colour, marker=marker, ms=4.5, mec="white", mew=0.7, label=label)
+        ax.annotate(label, (x[-1], y[-1]), xytext=(5, 0), textcoords="offset points", va="center", fontsize=7, color=INK2)
+    ax.axhline(1, color=MUTED, lw=0.9, ls="--")
+    ax.text(92, 1.2, "1 pp", fontsize=7, color=INK2)
+    ax.set_xlim(0, 104)
+    ax.set_ylim(0, 13)
+    ax.set_xlabel("PUE load (% of community energy)")
+    ax.set_ylabel("Rule minus hourly model (pp)")
+    ax.legend(loc="upper left", fontsize=7)
+    save(fig, "fig8_energy_share")
 
 
 if __name__ == "__main__":
@@ -316,4 +336,5 @@ if __name__ == "__main__":
     fig_attainability(main_r)
     fig_cassava(cas_r)
     fig_sensitivity(sens_r)
+    fig_energy_share()
     graphical_abstract(main_r, ext_r)

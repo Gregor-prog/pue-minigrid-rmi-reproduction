@@ -158,10 +158,10 @@ def inverter_for(load):
     return BASE_SYS["inverter_kw"] * load.max() / BASE_PEAK
 
 
-def augment(pv1, load, pue_kwh_day):
+def augment(pv1, load, pue_kwh_day, dg_max=8.0):
     span = max(pue_kwh_day, 1.0)
     g = np.meshgrid(np.linspace(0, 1.0 * span / 3.0 + 1, 15), np.linspace(0, 1.5 * span + 2, 13),
-                    np.linspace(0, 8, 9), indexing="ij")
+                    np.linspace(0, dg_max, int(dg_max) + 1), indexing="ij")
     dpv, db, dd = (x.ravel() for x in g)
     pv, b, d = BASE_SYS["pv_kwp"] + dpv, BASE_SYS["batt_kwh"] + db, BASE_SYS["diesel_kw"] + dd
     inv = np.full_like(pv, inverter_for(load))
