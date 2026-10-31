@@ -314,8 +314,8 @@ def loo_validation(pv1, c, p, base_grid):
         loo_lin[j] = slope * x[j]
     day = np.array([RMI_CASES[k][3] != "continuous" for k in names])
     summary = {}
-    for label, pr in (("zero_change", np.zeros_like(y)), ("linear_loo", loo_lin),
-                      ("v1_incremental", v1), ("this_model_loo", loo_model)):
+    for label, pr in (("zero_change", np.zeros_like(y)), ("proportional_rule_loo", loo_lin),
+                      ("static_incremental", v1), ("this_model_loo", loo_model)):
         err = pr - y
         summary[label] = dict(mae_all=mae(err), mae_daytime=mae(err[day]),
                               bias_all=float(err.mean()), max_abs=float(np.abs(err).max()))

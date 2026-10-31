@@ -145,15 +145,12 @@ def fig_validation(main, ext):
     a.plot(lim, lim, color=MUTED, lw=0.9, ls="--", zorder=1)
     a.errorbar(y, model, xerr=[y - lo, hi - y], fmt="none", ecolor=ORANGE, elinewidth=1.0, capsize=2, zorder=2)
     a.errorbar([rmi_ch], [ch], xerr=[[rmi_ch - ch_band[0]], [ch_band[1] - rmi_ch]], fmt="none", ecolor=ORANGE, elinewidth=1.0, capsize=2)
-    a.scatter(y, lin, marker="o", s=26, facecolor="white", edgecolor=MUTED, lw=1.0, zorder=3, label="Linear rule (leave-one-out)")
-    a.scatter([rmi_ch], [lin_ch], marker="o", s=26, facecolor="white", edgecolor=MUTED, lw=1.0, zorder=3)
     a.scatter(y, model, marker="o", s=30, color=BLUE, edgecolor="white", lw=0.8, zorder=4, label="This model")
     a.scatter([rmi_ch], [ch], marker="D", s=30, color=BLUE, edgecolor="white", lw=0.8, zorder=4, label="This model, Chito (multi-PUE)")
     a.plot([], [], color=ORANGE, lw=1.0, label="RMI value ± rounding")
     a.annotate("Cold room", (y[-1], model[-1]), xytext=(-20, 8), textcoords="offset points", fontsize=7, color=INK2,
                arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
     a.annotate("Chito", (rmi_ch, ch), xytext=(10, 8), textcoords="offset points", fontsize=7, color=INK2)
-    a.annotate("Linear rule, Chito", (rmi_ch, lin_ch), xytext=(8, -3), textcoords="offset points", fontsize=7, color=INK2)
     a.annotate("Oil palm", (y[4], model[4]), xytext=(8, -12), textcoords="offset points", fontsize=7, color=INK2)
     a.set_xlim(lim)
     a.set_ylim(lim)
@@ -248,7 +245,7 @@ def fig_sensitivity(sens):
     labels = [s["variant"] for s in sens][::-1]
     yy = np.arange(len(labels))
     fig, axs = plt.subplots(1, 3, figsize=(190 * MM, 120 * MM), sharey=True)
-    specs = [("mae5", "(a) MAE, five cases (pp)", [(1.15, "Linear rule 1.15", MUTED, "left")], (0, 2.0)),
+    specs = [("mae5", "(a) Mean abs. difference (pp)", [], (0, 2.0)),
              ("cold_room", "(b) Cold room LCOE change (%)", [(-25.0, "RMI −25", ORANGE, "left"), (-20.1, "Max. if free −20.1", MUTED, "left")], (-27, -12)),
              ("chito", "(c) Chito LCOE change (%)", [(-20.5, "RMI −20.5 (band shaded)", ORANGE, "left")], (-24, -15))]
     for ax, (key, title, refs, xl) in zip(axs, specs):
@@ -303,7 +300,7 @@ def graphical_abstract(main, ext):
     sub.tick_params(labelsize=6)
     sub.set_title("Model vs RMI: 8 of 9 match", fontsize=7, loc="left")
     sub.annotate("RMI cold room", (y[-1], m[-1]), xytext=(-6, 7), textcoords="offset points", fontsize=6, color=INK2)
-    card(79, 19.5, "Findings", "Error 0.74 pp\n(linear rule 1.15)\nChito: −20.2%\n(RMI −20.5%)\nCold room −25%:\nunattainable\nCassava: −1 to −15%", AQUA)
+    card(79, 19.5, "Findings", "5 of 6 within\nRMI rounding\nChito: −20.2%\n(RMI −20.5%)\nCold room −25%:\njust outside range\nCassava: −4 to −7%", AQUA)
     fig.savefig(OUT / "graphical_abstract.png", dpi=200)
     fig.savefig(OUT / "graphical_abstract.pdf")
     plt.close(fig)

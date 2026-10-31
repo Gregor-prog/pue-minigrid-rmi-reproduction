@@ -1,8 +1,8 @@
-# Reproducing HOMER-based productive-use results for Nigerian minigrids from published inputs
+# Estimating the cost impact of productive-use loads on Nigerian minigrids: an open, validated model
 
 Code and extracted data for the paper:
 
-> O. E. Abiodun, *Reproducing HOMER-Based Productive-Use Results for Nigerian Minigrids from Published Inputs: An Open Surplus-Absorption Model, a Consistency Check, and Application to Cassava Processing* (manuscript in preparation, 2026).
+> O. E. Abiodun, *Estimating the Cost Impact of Productive-Use Loads on Nigerian Minigrids: An Open, Validated Model* (manuscript in preparation, 2026).
 
 The model predicts how adding a productive-use (PUE) load — a mill, a cold room, a cassava grater — changes the levelized cost of electricity (LCOE) of a solar–battery–diesel minigrid. It uses **only inputs published in RMI's report *Harvesting Sunshine* (2024)**:
 
@@ -16,11 +16,11 @@ An hourly load-following dispatch (with HOMER's default operating reserve) absor
 
 | Test (no fitting) | RMI (HOMER) | This model |
 |---|---|---|
-| Five single-PUE cases (wet grinder, e-two-wheeler, hammer mill, rice mill, oil palm) | — | MAE 0.74 pp (linear benchmark 1.15 pp) |
+| Five single-PUE cases (wet grinder, e-two-wheeler, hammer mill, rice mill, oil palm) | — | mean absolute difference 0.74 pp |
 | LCOE, 200-connection system | US$0.91/kWh | US$0.904/kWh |
 | LCOE, 1,000-connection system | US$0.45/kWh | US$0.447/kWh |
-| Chito multi-PUE case (29 machines) | −20.5% | −20.2% (linear benchmark −29%) |
-| Walk-in cold room | −25% | −18% (≤ −20% attainable even at zero added cost) |
+| Chito multi-PUE case (29 machines) | −20.5% | −20.2% |
+| Walk-in cold room | −25% | −18% (at most −20% attainable even at zero added cost; difference about US$0.03/kWh) |
 
 Conclusions hold across 24 one-at-a-time variations of the assumptions RMI does not publish (`model/sensitivity.py`).
 

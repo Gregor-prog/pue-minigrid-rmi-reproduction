@@ -196,14 +196,14 @@
       "max_abs": 25.00000000000001,
       "within_rounding": 0.5
     },
-    "linear_loo": {
+    "proportional_rule_loo": {
       "mae_all": 1.6617760096834215,
       "mae_5": 1.1532794755914924,
       "bias": -0.2603564496357326,
       "max_abs": 4.204258680143067,
       "within_rounding": 0.6666666666666666
     },
-    "v1_incremental": {
+    "static_incremental": {
       "mae_all": 4.261904761904765,
       "mae_5": 1.2342857142857162,
       "bias": 3.528571428571432,

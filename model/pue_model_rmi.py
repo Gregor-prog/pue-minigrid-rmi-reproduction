@@ -246,8 +246,8 @@ def main():
         inband = np.mean([(lo - 1e-9) <= p <= (hi + 1e-9) for p, (lo, hi) in zip(pred, [r["rmi_band"] for r in rows])])
         return dict(mae_all=float(np.abs(e).mean()), mae_5=float(np.abs(e[day]).mean()),
                     bias=float(e.mean()), max_abs=float(np.abs(e).max()), within_rounding=float(inband))
-    summary = {"zero_change": skill(np.zeros_like(y)), "linear_loo": skill(lin),
-               "v1_incremental": skill(np.array([r["v1"] for r in rows])),
+    summary = {"zero_change": skill(np.zeros_like(y)), "proportional_rule_loo": skill(lin),
+               "static_incremental": skill(np.array([r["v1"] for r in rows])),
                "model_rmi_inputs": skill(np.array([r["d_pct_flat"] for r in rows])),
                "model_rmi_inputs_pue_grows": skill(np.array([r["d_pct_grow"] for r in rows])),
                "rmi_capacities_in_model_accounting": skill(np.array([100 * (r["rmi_cap_lcoe_flat"] / lcoe0 - 1) for r in rows]))}
