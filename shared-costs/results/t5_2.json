@@ -1,0 +1,28 @@
+[
+ {
+  "name": "unexplained cost is generation",
+  "lcoe": 0.5612602744757617,
+  "g": 0.16333607960170887,
+  "midday_spare": -22.26585126880386,
+  "midday_spare_m": 0.15837901248096584,
+  "midday_none": -19.73458870929322,
+  "midday_none_m": 0.836384369586595,
+  "evening_spare": -18.9211622564866,
+  "evening_spare_m": 1.0542627917764047,
+  "evening_none": -17.43582872498409,
+  "evening_none_m": 1.4521132983007157
+ },
+ {
+  "name": "PV and battery x3",
+  "lcoe": 0.6732789995971156,
+  "g": 0.27639055555287406,
+  "midday_spare": -20.79455031169527,
+  "midday_spare_m": 0.3264888110334473,
+  "midday_none": -18.739325888462353,
+  "midday_none_m": 0.651811318297045,
+  "evening_spare": -4.3303671506933705,
+  "evening_spare_m": 2.932612641324878,
+  "evening_none": -10.276418456303738,
+  "evening_none_m": 1.9914091906494862
+ }
+]

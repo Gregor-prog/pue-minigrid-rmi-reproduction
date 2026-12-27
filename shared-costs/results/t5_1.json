@@ -1,0 +1,28 @@
+[
+ {
+  "name": "O&M not escalating",
+  "lcoe": 0.4226433084417948,
+  "g": 0.17525234669503037,
+  "midday_spare": -22.071921672901485,
+  "midday_spare_m": 0.19602263512248772,
+  "midday_none": -19.662558542565467,
+  "midday_none_m": 0.7974961043230575,
+  "evening_spare": -17.630254111642152,
+  "evening_spare_m": 1.3048406308281408,
+  "evening_none": -16.609859886329847,
+  "evening_none_m": 1.5595718695207588
+ },
+ {
+  "name": "PV and battery x2",
+  "lcoe": 0.6172696370364386,
+  "g": 0.21073220903035325,
+  "midday_spare": -21.234731078156955,
+  "midday_spare_m": 0.3368280323982588,
+  "midday_none": -19.54654557076063,
+  "midday_none_m": 0.6873113129961071,
+  "evening_spare": -15.29649409508167,
+  "evening_spare_m": 1.5696622023856446,
+  "evening_none": -9.13487785238617,
+  "evening_none_m": 2.8488720197092974
+ }
+]

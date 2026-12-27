@@ -1,0 +1,59 @@
+equation vs model, largest gap (points): 1.95e-14
+share of the fall kept with no spare capacity
+  wet_grinder          84%   of the free limit 88%
+  e_two_wheeler        90%   of the free limit 89%
+  hammer_mill          90%   of the free limit 86%
+  rice_mill            88%   of the free limit 89%
+  oil_palm             93%   of the free limit 91%
+  cold_room            96%   of the free limit 89%
+  grating hub 5 t/day  90%   of the free limit 90%
+  Chito 101%; s=0.306 g=0.154
+  midday          ['5: 86%', '10: 88%', '20: 90%', '40: 92%', '80: 93%', '135: 96%']
+  late afternoon  ['5: 83%', '10: 87%', '20: 92%', '40: 93%', '80: 95%', '135: 97%']
+  evening         ['5: 92%', '10: 91%', '20: 93%', '40: 96%', '80: 98%', '135: 99%']
+  all day         ['5: 92%', '10: 94%', '20: 97%', '40: 98%', '80: 98%', '135: 98%']
+one value m=0.8, no spare: predicted vs model
+  wet_grinder           -0.59  -0.59
+  e_two_wheeler         -0.85  -0.85
+  hammer_mill           -1.31  -1.26
+  rice_mill             -3.93  -3.91
+  oil_palm             -11.54 -11.75
+  cold_room            -17.99 -17.89
+  grating hub 5 t/day  -10.26 -10.28
+  Chito -20.56 -20.50
+against RMI, five loads: mean abs diff 0.81 (flat 0.89); share rule 0.86
+  wet_grinder    model  -0.69 flat  -0.58 RMI    0.0 band -1.8,1.8 in  free -0.7/-0.5
+  e_two_wheeler  model  -0.94 flat  -0.78 RMI    0.0 band -1.8,1.8 in  free -1.0/-0.8
+  hammer_mill    model  -1.40 flat  -1.14 RMI    0.0 band -1.8,1.8 in  free -1.5/-1.2
+  rice_mill      model  -4.43 flat  -3.68 RMI   -3.6 band -5.3,-1.8 in  free -4.4/-3.6
+  oil_palm       model -12.68 flat -10.64 RMI  -12.5 band -14.2,-10.8 in  free -12.9/-10.9
+  cold_room      model -18.55 flat -15.55 RMI  -25.0 band -26.5,-23.4 OUT  free -20.1/-17.2
+room for extra line/connection/O&M cost, no spare case (US$ over 20 y | per year if O&M | m of LV line at $11)
+  wet_grinder              3958 |    114 = 1% of O&M | 0.4 km
+  e_two_wheeler            5767 |    166 = 1% of O&M | 0.5 km
+  hammer_mill              8585 |    247 = 2% of O&M | 0.8 km
+  rice_mill               27466 |    791 = 7% of O&M | 2.5 km
+  oil_palm                90642 |   2611 = 23% of O&M | 8.2 km
+  cold_room              150506 |   4335 = 38% of O&M | 13.7 km
+  grating hub 5 t/day     78039 |   2248 = 20% of O&M | 7.1 km
+f at which the fall ends, 40 kWh/d midday: spare 1.12 none 1.03
+f at which the fall ends, 40 kWh/d evening: spare 0.95 none 0.91
+scale 200->1000: LCOE fall 0.457; O&M 0.410 (90%), lines etc 0.043, gen 0.000
+RMI 200-connection LCOE if capital were $345 a connection: 0.831
+generating equipment share of RMI capital: 22.9%
+ESMAP: s 0.82/2.64, limit -45/-72%
+  Nigeria   22->40 -30% x=0.33 | 22->80 -44% x=0.39
+  Myanmar   22->40 -30% x=0.32 | 22->80 -43% x=0.40
+  Ethiopia  22->40 -29% x=0.35 | 22->80 -41% x=0.43
+  Li_ion    22->40 -33% x=0.28 | 22->80 -46% x=0.37
+  Global    22->40 -32% x=0.29 | 22->80 -47% x=0.35
+  Best      22->40 -26% x=0.42 | 22->80 -39% x=0.46
+  Best2030  22->40 -31% x=0.31 | 22->80 -45% x=0.38
+  RMI's accounting                 g 0.12 kept midday 94% evening 99% curt 181
+  Discounted at 20%                g 0.18 kept midday 92% evening 99% curt 74
+  O&M not escalating               g 0.16 kept midday 92% evening 98% curt 181
+  PV and battery prices x2         g 0.20 kept midday 92% evening 99% curt 119
+  Unexplained cost is generation   g 0.15 kept midday 91% evening 95% curt 181
+  PV and battery prices x3         g 0.27 kept midday 91% evening 99% curt 93
+  Discounted at 8%                 g 0.15 kept midday 93% evening 99% curt 117
+  Prices x3, discounted at 20%     g 0.30 kept midday 84% evening 161% curt 40

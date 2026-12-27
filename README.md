@@ -1,8 +1,10 @@
-# How much do productive-use loads lower minigrid costs? A simple rule and an open verification for Nigeria
+# When do productive loads lower the cost of minigrid electricity? Model, data and results
 
 Code and extracted data for the paper:
 
-> O. E. Abiodun, *How Much Do Productive-Use Loads Lower Minigrid Costs? A Simple Rule and an Open Verification for Nigeria* (manuscript in preparation, 2026).
+> O. E. Abiodun, *When do productive loads lower the cost of minigrid electricity? Shared costs, spare capacity and scale* (manuscript, 2026).
+
+Its tests, plan and results are in [`shared-costs/`](shared-costs/). They use the model in `model/`, which was written for an earlier manuscript, *How much do productive-use loads lower minigrid costs? A simple rule and an open verification for Nigeria* (archived as version 1.1.0). The new paper replaces that manuscript. Table, figure, equation and section numbers in the rest of this README, in `model/` and in `figures/` refer to the earlier one.
 
 The model predicts how adding a productive-use (PUE) load — a mill, a cold room, a cassava grater — changes the levelized cost of electricity (LCOE) of a solar–battery–diesel minigrid. It uses **only inputs published in RMI's report *Harvesting Sunshine* (2024)**:
 
@@ -12,7 +14,11 @@ The model predicts how adding a productive-use (PUE) load — a mill, a cold roo
 
 An hourly load-following dispatch (with HOMER's default operating reserve) absorbs PUE load into otherwise-curtailed PV, and a least-cost augmentation restores 0% capacity shortage. No dispatch or cost parameter is tuned to the results used for testing; the paper's Section 3.5 lists the choices informed by them. Results are compared with HOMER outputs, not with measured costs.
 
-## Main results
+## Difference from version 1.1.0
+
+A finer search in `shared-costs/` moves three of the figures below by 0.4 to 0.5 points (rice mill −4.4%, oil palm −12.7%, cold room −18.6%). The paper uses the finer figures.
+
+## Main results of the model on RMI's cases
 
 | Test | RMI (HOMER) | This model | Energy-share rule (Eq. 4) |
 |---|---|---|---|
@@ -40,12 +46,13 @@ model/
   figures.py              all paper figures and the graphical abstract
   data/                   cached PVGIS hourly PV output (Ibadan, Abuja, Chito; 2019)
   results/                JSON outputs used in the paper (*_noreserve = without operating reserve)
-figures/                  paper figures (PNG 300 dpi + PDF)
+figures/                  figures of the earlier manuscript (PNG 300 dpi + PDF)
+shared-costs/             tests, plan, figures and results of the current paper
 ```
 
 ## Reproducing the results
 
-Requires Python 3.10+.
+Requires Python 3.10+. For the current paper, follow the table in [`shared-costs/README.md`](shared-costs/README.md). For the earlier results:
 
 ```bash
 pip install -r requirements.txt

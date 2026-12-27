@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "How much do productive-use loads lower minigrid costs? A simple rule and an open verification for Nigeria"
+title: "When do productive loads lower the cost of minigrid electricity? Model, data and results"
 authors:
   - family-names: Abiodun
     given-names: Olajide Emmanuel
-    affiliation: "Department of Electrical and Electronics Engineering, University of Ibadan"
+    affiliation: "Department of Electrical and Electronic Engineering, University of Ibadan"
     orcid: "https://orcid.org/0009-0005-6013-2886"
 license: MIT
 repository-code: "https://github.com/Gregor-prog/pue-minigrid-rmi-reproduction"
-date-released: 2026-10-31
-version: 1.1.0
+date-released: 2026-12-27
+version: 2.0.0
