@@ -1,0 +1,13 @@
+Tanzania, Dodoma: pumping morning and night 4.04 0.0 published 116.4
+Same pumps, daytime 2.09 0.0 published 41.8
+Ethiopia: far farms, little pumping 0.52 1.29 published 23.9
+Nigeria: equally far, much pumping 0.29 0.19 published -43.8
+NREL model: mill, three months a year 1.16 0.95 published 8.7
+Same mill, all year, well used 0.54 0.15 published -10.6
+Madagascar: rice mill, usual hours 1.05 0.01 published 5.0
+Same mill, free to follow the sun 0.05 0.0 published -82.0
+Tanzania, Kwale Island: evening load 1.51 0.0 published 3.2
+Same load, daytime 0.29 0.0 published -5.1
+Ghana: factory, mostly new equipment 0.94 0.0 published -4.6
+Ethiopia: flour mills, spare capacity 0.0 0.0 published -16.7
+Nigeria, RMI model: oil palm, spare capacity 0.02 0.0 published -12.5

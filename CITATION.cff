@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "When do productive loads lower the cost of minigrid electricity? Model, data and results"
+title: "Productive loads and minigrid costs: model, rebuilt studies, data and results"
 authors:
   - family-names: Abiodun
     given-names: Olajide Emmanuel
@@ -8,5 +8,5 @@ authors:
     orcid: "https://orcid.org/0009-0005-6013-2886"
 license: MIT
 repository-code: "https://github.com/Gregor-prog/pue-minigrid-rmi-reproduction"
-date-released: 2026-12-27
-version: 2.0.0
+date-released: 2026-12-31
+version: 3.0.0

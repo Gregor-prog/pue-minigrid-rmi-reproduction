@@ -1,0 +1,22 @@
+Nigeria  homes  total $  169792 energy   41.3 MWh, from solar size   45.4 | network $  83897 | LCOE 0.73
+Nigeria  30 ha  total $  458881 energy  209.1 MWh, from solar size  233.3 | network $ 172080 | LCOE 0.39
+Nigeria  60 ha  total $  498000 energy  232.9 MWh, from solar size  266.6 | network $ 169773 | LCOE 0.38
+Nigeria  75 ha  total $  607961 energy  263.5 MWh, from solar size  280.2 | network $ 258558 | LCOE 0.41
+Zambia   homes  total $  162239 energy   39.8 MWh, from solar size   42.6 | network $  83098 | LCOE 0.8
+Zambia   30 ha  total $  410971 energy  164.4 MWh, from solar size  176.6 | network $ 181592 | LCOE 0.49
+Zambia   60 ha  total $  558088 energy  260.5 MWh, from solar size  236.5 | network $ 237188 | LCOE 0.42
+Zambia   75 ha  total $  560786 energy  229.0 MWh, from solar size  244.4 | network $ 257833 | LCOE 0.48
+Ethiopia homes  total $  164409 energy   41.4 MWh, from solar size   44.6 | network $  84162 | LCOE 0.67
+Ethiopia 30 ha  total $  226762 energy   58.8 MWh, from solar size   61.7 | network $ 134475 | LCOE 0.65
+Ethiopia 60 ha  total $  270568 energy   63.4 MWh, from solar size   77.1 | network $ 152791 | LCOE 0.72
+Ethiopia 75 ha  total $  288913 energy   58.7 MWh, from solar size   85.7 | network $ 172684 | LCOE 0.83
+Nigeria  30 ha  s  4.06 [3.89,4.23] g 0.51 m  0.58 [0.56,0.59] f  0.26 [0.24,0.27] published  -46.6% if other costs fixed  -56.8%
+Nigeria  60 ha  s  4.63 [4.44,4.83] g 0.51 m  0.61 [0.59,0.62] f  0.22 [0.21,0.23] published  -47.9% if other costs fixed  -56.9%
+Nigeria  75 ha  s  5.38 [5.15,5.61] g 0.51 m  0.57 [0.56,0.58] f  0.39 [0.37,0.40] published  -43.8% if other costs fixed  -60.0%
+Zambia   30 ha  s  3.14 [2.98,3.29] g 0.49 m  0.61 [0.59,0.62] f  0.38 [0.36,0.40] published  -38.8% if other costs fixed  -53.4%
+Zambia   60 ha  s  5.55 [5.31,5.80] g 0.49 m  0.55 [0.54,0.56] f  0.33 [0.32,0.35] published  -47.5% if other costs fixed  -62.0%
+Zambia   75 ha  s  4.76 [4.55,4.98] g 0.49 m  0.59 [0.58,0.61] f  0.44 [0.43,0.46] published  -40.0% if other costs fixed  -58.7%
+Ethiopia 30 ha  s  0.42 [0.36,0.49] g 0.49 m  0.36 [0.30,0.41] f  1.42 [1.35,1.49] published   -3.0% if other costs fixed  -24.5%
+Ethiopia 60 ha  s  0.53 [0.47,0.60] g 0.49 m  0.88 [0.83,0.94] f  1.53 [1.47,1.60] published    7.5% if other costs fixed  -19.8%
+Ethiopia 75 ha  s  0.42 [0.36,0.48] g 0.49 m  1.07 [0.99,1.17] f  2.51 [2.39,2.67] published   23.9% if other costs fixed  -14.1%
+last step 60 -> 75 ha: {'Nigeria': 7.9, 'Zambia': 14.3, 'Ethiopia': 15.3}

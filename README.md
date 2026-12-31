@@ -1,6 +1,8 @@
 # When do productive loads lower the cost of minigrid electricity? Model, data and results
 
-Code and extracted data for the paper:
+**Newest paper:** O. E. Abiodun, *Cheaper or dearer? Why studies disagree about productive loads and minigrid costs* (manuscript, 2026). Its code, data, search rules and results are in [`why-studies-disagree/`](why-studies-disagree/). Its Section 5 uses the hourly model described below (version 2.0.0). The rest of this README is about the earlier manuscripts.
+
+Code and extracted data for the earlier paper:
 
 > O. E. Abiodun, *When do productive loads lower the cost of minigrid electricity? Shared costs, spare capacity and scale* (manuscript, 2026).
 
@@ -47,12 +49,13 @@ model/
   data/                   cached PVGIS hourly PV output (Ibadan, Abuja, Chito; 2019)
   results/                JSON outputs used in the paper (*_noreserve = without operating reserve)
 figures/                  figures of the earlier manuscript (PNG 300 dpi + PDF)
-shared-costs/             tests, plan, figures and results of the current paper
+shared-costs/             tests, plan, figures and results of the version 2 manuscript
+why-studies-disagree/     rebuild of eleven published studies: code, data, search record, results
 ```
 
 ## Reproducing the results
 
-Requires Python 3.10+. For the current paper, follow the table in [`shared-costs/README.md`](shared-costs/README.md). For the earlier results:
+Requires Python 3.10+. For the newest paper, follow [`why-studies-disagree/README.md`](why-studies-disagree/README.md). For version 2, follow the table in [`shared-costs/README.md`](shared-costs/README.md). For the earlier results:
 
 ```bash
 pip install -r requirements.txt

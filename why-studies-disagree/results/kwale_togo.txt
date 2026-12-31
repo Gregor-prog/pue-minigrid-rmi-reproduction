@@ -1,0 +1,11 @@
+Kwale base LCOE rebuilt 0.1319 published 0.132
+Kwale day +14 kWh/d LCOE rebuilt 0.1251 published 0.125
+Kwale evening +14 kWh/d LCOE rebuilt 0.1360 published 0.136
+Togo households rebuilt 488 published 488
+Togo households + coffee rebuilt 393 published 394
+Togo coffee alone rebuilt 811 published 814
+Kwale 2026, day +14 kWh/d: s 0.078 m 0.29 change rebuilt -5.1% from rounded published -5.3% limit -7.3%
+Kwale 2026, evening +14 kWh/d: s 0.067 m 1.51 change rebuilt 3.2% from rounded published 3.0% limit -6.2%
+Togo 2021, coffee processing: s 0.430 m 0.36 change rebuilt -19.4% from rounded published -19.3% limit -30.1%
+Kwale marginal NPC per yearly kWh: day 0.48 evening 2.48
+Togo: full household demand 100 x 0.42 x 365 = 15330.0 + 2905 = 18235.0 (served with coffee 18235); households-only system served 12751, i.e. 83%

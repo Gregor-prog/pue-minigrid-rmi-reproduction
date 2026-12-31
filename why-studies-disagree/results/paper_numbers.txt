@@ -1,0 +1,46 @@
+67 points 18 rises
+part-year or night: rises 13 not rises 9 | other: rises 5 not rises 40
+rises 18 by study {'NREL': 5, 'Farthing': 2, 'Kyriakarakos': 0, 'RMI': 0, 'Gelchu': 0, 'Ghana': 0, 'Jimoh': 6, 'Kwale': 1, 'Togo': 0, 'Wamalwa': 2, 'Madagascar': 2}
+if added power cost no more than present power (m<=1): rises that stop being rises 11 of 18
+  remaining: [('NREL hybrid', '10kW Nov-Apr', 0.6), ('NREL hybrid', '10kW Dec-Feb', 3.5), ('NREL PV-battery', '10kW Nov-Apr', 0.4), ('NREL PV-battery', '10kW Dec-Feb', 2.3), ('Farthing 2023 Kenya', 'all farm loads', 4.2), ('Wamalwa 2024 Ethiopia', '60 ha', 7.5), ('Wamalwa 2024 Ethiopia', '75 ha', 22.9)]
+where other costs are counted: rises 11 stop with f=0: 7 stop with m<=1: 4 remaining with f=0: [('NREL hybrid', '10kW Dec-Feb', 1.3), ('NREL PV-battery', '10kW Nov-Apr', 1.8), ('Madagascar 2024 huller', 'usual hours, high use', 4.2), ('Madagascar 2024 huller', 'usual hours, high use + night light', 4.6)]
+part-year or night n 22 rises 13 m median 1.22, quartiles 0.61-1.78
+   studies: ['Jimoh', 'Kwale', 'NREL', 'Wamalwa']
+other n 45 rises 5 m median 0.73, quartiles 0.16-0.97
+   studies: ['Farthing', 'Gelchu', 'Ghana', 'Jimoh', 'Kwale', 'Kyriakarakos', 'Madagascar', 'NREL', 'RMI', 'Togo']
+per study: median m, g, f
+  NREL          n 14  g 0.58  m 1.19 (0.69 to 2.35)  f 0.49 (0.00 to 1.88)
+  Farthing      n  4  g 0.57  m 1.05 (0.90 to 1.19)  f 0.49 (0.16 to 1.35)
+  Kyriakarakos  n  1  g 0.19  m 0.16 (0.16 to 0.16)  f 0.00 (0.00 to 0.00)
+  RMI           n  6  g 0.13  m 0.11 (-0.37 to 0.59)  f 0.00 (0.00 to 0.00)
+  Gelchu        n  2  g 0.75  m 0.00 (0.00 to 0.00)  f 0.00 (0.00 to 0.00)
+  Ghana         n  3  g 1.00  m 0.86 (0.80 to 0.94)  f 0.00 (0.00 to 0.00)
+  Jimoh         n 10  g 1.00  m 1.42 (0.89 to 4.04)  f 0.00 (0.00 to 0.00)
+  Kwale         n  2  g 1.00  m 0.90 (0.29 to 1.51)  f 0.00 (0.00 to 0.00)
+  Togo          n  1  g 1.00  m 0.36 (0.36 to 0.36)  f 0.00 (0.00 to 0.00)
+  Wamalwa       n  9  g 0.49  m 0.59 (0.36 to 1.07)  f 0.39 (0.22 to 2.51)
+  Madagascar    n 15  g 0.64  m 0.50 (0.04 to 1.40)  f 0.01 (0.00 to 0.04)
+
+Wires: yearly cost of the added network (with its O&M) per added kWh
+  Nigeria  30 ha  $0.09/kWh against present LCOE 0.73; added energy 168 MWh; added network $88k; using solar-size energy $0.08
+  Nigeria  60 ha  $0.08/kWh against present LCOE 0.73; added energy 192 MWh; added network $86k; using solar-size energy $0.07
+  Nigeria  75 ha  $0.14/kWh against present LCOE 0.73; added energy 222 MWh; added network $175k; using solar-size energy $0.13
+  Zambia   30 ha  $0.15/kWh against present LCOE 0.80; added energy 125 MWh; added network $98k; using solar-size energy $0.14
+  Zambia   60 ha  $0.14/kWh against present LCOE 0.80; added energy 221 MWh; added network $154k; using solar-size energy $0.16
+  Zambia   75 ha  $0.18/kWh against present LCOE 0.80; added energy 189 MWh; added network $175k; using solar-size energy $0.17
+  Ethiopia 30 ha  $0.49/kWh against present LCOE 0.67; added energy 17 MWh; added network $50k; using solar-size energy $0.49
+  Ethiopia 60 ha  $0.53/kWh against present LCOE 0.67; added energy 22 MWh; added network $69k; using solar-size energy $0.36
+  Ethiopia 75 ha  $0.86/kWh against present LCOE 0.67; added energy 17 MWh; added network $89k; using solar-size energy $0.36
+
+leave one study out: AUC of m over all
+  without NREL 0.96 rises 13
+  without Farthing 0.97 rises 16
+  without Kyriakarakos 0.95 rises 18
+  without RMI 0.94 rises 18
+  without Gelchu 0.95 rises 18
+  without Ghana 0.95 rises 18
+  without Jimoh 0.94 rises 12
+  without Kwale 0.95 rises 17
+  without Togo 0.95 rises 18
+  without Wamalwa 0.97 rises 16
+  without Madagascar 0.94 rises 16

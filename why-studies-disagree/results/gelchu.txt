@@ -1,0 +1,5 @@
+lifetime 20 {'S1': (0.534, 'paper', 0.42), 'S2': (0.445, 'paper', 0.35), 'S3': (0.506, 'paper', 0.41)}
+lifetime 25 {'S1': (0.427, 'paper', 0.42), 'S2': (0.356, 'paper', 0.35), 'S3': (0.405, 'paper', 0.41)}
+energy check: base 430 + 225 x 2 = 880 | S2 +10 mills x 18, -1 household = 1065 | S3 +2 mills x 26, -1 household = 937
+10 daily mills added energy 20.1%, limit -16.7%, paper text -17%
+2 non-daily mills added energy 5.5%, limit -5.2%, paper text (0.42 to 0.41)

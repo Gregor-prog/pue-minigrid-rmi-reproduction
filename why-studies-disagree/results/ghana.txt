@@ -1,0 +1,9 @@
+case 1: LCOE rebuilt 0.4345 paper 0.435 | capital from parts 171160, with pump at 2776 173936, table 147063, NPC-25*operating 174067 | fuel L*1.257 23317 table 23317 | L/kWh sold 0.177 | fuel share of NPC 0.51
+case 2: LCOE rebuilt 0.3799 paper 0.38 | capital from parts 366253, with pump at 2776 366253, table 366355, NPC-25*operating 366344 | fuel L*1.257 69009 table 69009 | L/kWh sold 0.161 | fuel share of NPC 0.53
+case 3: LCOE rebuilt 0.4146 paper 0.415 | capital from parts 503376, with pump at 2776 506152, table 506079, NPC-25*operating 506078 | fuel L*1.257 92224 table 73368 | L/kWh sold 0.165 | fuel share of NPC 0.50
+s 3.246 limit -76.4%
+50% solar: change -4.6% m 0.940
+50% solar change -4.6% m 0.940 part of limit reached 0.06
+70% solar change -10.9% m 0.858 part of limit reached 0.14
+90% solar change -14.9% m 0.805 part of limit reached 0.20
+village and factory apart: NPC 4372286, joined 4614018 (+5.5%); energy 445249 vs 445180; LCOE apart, averaged 0.3928, change from village -9.6%
